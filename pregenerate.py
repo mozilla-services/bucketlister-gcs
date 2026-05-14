@@ -21,7 +21,6 @@ def cache_dir(path):
     print(f'{path} took {end_time- start_time: 0.2f} second(s) to complete')
 
 if __name__ == '__main__':
-    # TODO: do these in parallel
     threads = []
     for path in local_config.pregenerated_paths:
         new_thread = Thread(target=cache_dir,args=(path,))
