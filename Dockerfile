@@ -1,5 +1,5 @@
-FROM python:3
-ADD *.py *.pyc /bucketlister/
+FROM python:3.13-slim
+ADD *.py /bucketlister/
 ADD templates/listing.html /bucketlister/templates/
 ADD requirements.txt /bucketlister/
 WORKDIR /bucketlister
