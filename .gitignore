@@ -1,2 +1,11 @@
-__pycache__
-env
+# Python environments and generated files
+env/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local credentials and settings
+.claude/
+gha-creds-*.json
