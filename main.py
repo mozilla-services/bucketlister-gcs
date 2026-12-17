@@ -25,13 +25,15 @@ def health():
 @app.route('/')
 def root():
     content_type = None
+    dirs = None
+    files = None
     try:
         cache_result = cache.get_many(["_dirs", "_files"])
         dirs  = cache_result.get("_dirs", None)
         files = cache_result.get("_files", None)
     except ConnectionRefusedError:
         print(f"Got ConnectionRefusedError from memcached host {local_config.MEMCACHED_SERVER}")
-    if (not dirs and not files):
+    if dirs is None or files is None:
         dirs, files = list_blobs_with_prefix(local_config.BUCKET, "")
     if request.headers.get('accept') == 'application/json':
         tmplt_result = json.dumps({'prefixes': dirs,
@@ -54,8 +56,8 @@ def root():
 
 @app.route('/<path:requestpath>')
 def the_rest(requestpath):
-    dirs = []
-    files = {}
+    dirs = None
+    files = None
     content_type = None
     if not requestpath.endswith("/"):
         # Seeing a lot of requests for files that shouldn't be making it here,
@@ -71,7 +73,7 @@ def the_rest(requestpath):
             files = cache_result.get(f"{requestpath}_files", None)
         except ConnectionRefusedError:
             print(f"Got ConnectionRefusedError from memcached host {local_config.MEMCACHED_SERVER}")
-    if (not dirs and not files):
+    if dirs is None or files is None:
         dirs, files = list_blobs_with_prefix(local_config.BUCKET, requestpath)
         if (len(dirs) == 0 and len(files.keys()) == 0):
             abort(404)

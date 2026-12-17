@@ -1,7 +1,15 @@
 from google.cloud import storage
 import os
 
-storage_client = storage.Client()
+storage_client = None
+
+
+def get_storage_client():
+    """Create the Storage client only when a listing needs it."""
+    global storage_client
+    if storage_client is None:
+        storage_client = storage.Client()
+    return storage_client
 
 def list_blobs_with_prefix(bucket_name, prefix):
     """Lists all the blobs in the bucket that begin with the prefix.
@@ -22,7 +30,7 @@ def list_blobs_with_prefix(bucket_name, prefix):
         a/b/
     """
 
-    bucket = storage_client.bucket(bucket_name)
+    bucket = get_storage_client().bucket(bucket_name)
     blobs = bucket.list_blobs(prefix=prefix, delimiter="/", fields="prefixes,items(name,size,updated),nextPageToken")
 
     files = {}
@@ -31,7 +39,7 @@ def list_blobs_with_prefix(bucket_name, prefix):
         size = blob.size
         if ( size >= 1024 and size < 1024 * 1024 ):
             size = "{0:.0f}K".format(size / 1024)
-        elif ( size > 1024 ):
+        elif ( size >= 1024 * 1024 ):
             size = "{0:.0f}M".format(size / (1024*1024))
         stripped_name = os.path.basename(blob.name)
         files[stripped_name] = {
