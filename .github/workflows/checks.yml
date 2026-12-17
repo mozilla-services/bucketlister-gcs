@@ -13,7 +13,7 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.4.0
       - name: Install dependencies
@@ -29,6 +29,6 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
       - name: Build image
         run: docker build --tag bucketlister-gcs:check .
