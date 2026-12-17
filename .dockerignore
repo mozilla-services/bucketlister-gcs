@@ -1,2 +1,11 @@
 # Ignore generated credentials from google-github-actions/auth
 gha-creds-*.json
+
+.claude/
+.git/
+.jj/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.py[cod]
