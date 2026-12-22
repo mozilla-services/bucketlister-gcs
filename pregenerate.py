@@ -1,9 +1,11 @@
-from pymemcache.client.base import Client
-from pymemcache import serde
-from gcs import list_blobs_with_prefix
-import local_config
 from threading import Thread
 from time import perf_counter
+
+from pymemcache import serde
+from pymemcache.client.base import Client
+
+import local_config
+from gcs import list_blobs_with_prefix
 
 cache = Client(local_config.MEMCACHED_SERVER, serde=serde.pickle_serde, connect_timeout=10, timeout=60, no_delay=True, ignore_exc=True)
 

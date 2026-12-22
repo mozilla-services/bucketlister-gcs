@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from types import SimpleNamespace
 
 import gcs
@@ -19,7 +19,7 @@ class FakeListing(list):
 
 
 def test_lists_directories_and_formats_blob_metadata(monkeypatch):
-    updated = datetime(2026, 1, 2, 3, 4, tzinfo=timezone.utc)
+    updated = datetime(2026, 1, 2, 3, 4, tzinfo=UTC)
     listing = FakeListing([
         SimpleNamespace(name="release/small.bin", size=512, updated=updated),
         SimpleNamespace(name="release/kilobyte.bin", size=1024, updated=updated),
