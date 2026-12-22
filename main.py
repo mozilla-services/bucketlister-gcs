@@ -1,11 +1,13 @@
-from flask import Flask, render_template, abort, make_response, request
-from gcs import list_blobs_with_prefix
-from os import path
-from hashlib import sha256
-import local_config
-from pymemcache.client.base import Client
-from pymemcache import serde
 import json
+from hashlib import sha256
+from os import path
+
+from flask import Flask, abort, make_response, render_template, request
+from pymemcache import serde
+from pymemcache.client.base import Client
+
+import local_config
+from gcs import list_blobs_with_prefix
 
 app = Flask(__name__)
 
@@ -19,7 +21,7 @@ def make_listing_response(requestpath, parent, dirs, files):
                                                {'name': name,
                                                 'size': files[name]['size'],
                                                 'last_modified': files[name]['last_modified']
-                                               } for name in files.keys()
+                                               } for name in files
                                             ]
                                  })
         content_type = "application/json"

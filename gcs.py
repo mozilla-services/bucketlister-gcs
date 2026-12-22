@@ -1,5 +1,6 @@
-from google.cloud import storage
 import os
+
+from google.cloud import storage
 
 storage_client = None
 
@@ -38,9 +39,9 @@ def list_blobs_with_prefix(bucket_name, prefix):
     for blob in blobs:
         size = blob.size
         if ( size >= 1024 and size < 1024 * 1024 ):
-            size = "{0:.0f}K".format(size / 1024)
+            size = f"{size / 1024:.0f}K"
         elif ( size >= 1024 * 1024 ):
-            size = "{0:.0f}M".format(size / (1024*1024))
+            size = f"{size / (1024*1024):.0f}M"
         stripped_name = os.path.basename(blob.name)
         files[stripped_name] = {
             "size": size,
@@ -48,8 +49,8 @@ def list_blobs_with_prefix(bucket_name, prefix):
             "last_modified": blob.updated.strftime("%Y-%m-%dT%H:%M:%SZ") , # for json responses backwards compat
         }
 
-    for prefix in blobs.prefixes:
-        stripped_name = os.path.basename(prefix.rstrip("/"))
+    for child_prefix in blobs.prefixes:
+        stripped_name = os.path.basename(child_prefix.rstrip("/"))
         dirs.append(stripped_name + "/")
     dirs.sort()
 
