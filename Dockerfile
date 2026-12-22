@@ -1,5 +1,5 @@
 # Use a Python image with uv pre-installed
-FROM ghcr.io/astral-sh/uv:0.13-python3.13-trixie-slim
+FROM ghcr.io/astral-sh/uv:0.14-python3.13-trixie-slim
 
 # Setup a non-root user
 RUN groupadd --system --gid 999 nonroot \
