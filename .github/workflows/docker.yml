@@ -15,7 +15,7 @@ jobs:
       attestations: write
       contents: read
       id-token: write
-    uses: mozilla/deploy-actions/.github/workflows/build-and-push.yml@jbuck/push-mzqqtplszrlv
+    uses: mozilla/deploy-actions/.github/workflows/build-and-push.yml@v6.14.0
     with:
       environment: build
       # Environment variables aren't available when the caller evaluates inputs.
